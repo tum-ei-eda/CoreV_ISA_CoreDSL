@@ -1,0 +1,11 @@
+import "RVI.core_desc"
+import "RVM.core_desc"
+import "RVC.core_desc"
+import "RVF.core_desc"
+import "RVD.core_desc"
+import "RVA.core_desc"
+import "tum_mod.core_desc"
+
+// Check the shared base at XLEN=64 as well as the RV32 Core-V top-level core.
+Core RV64BaseValidation provides RV64I, RV64IC, RV64M, RV64F, RV64D, RV32DC,
+    RV64A, Zifencei, tum_csr, tum_ret, tum_semihosting {}

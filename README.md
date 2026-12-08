@@ -16,3 +16,8 @@ Imports use filenames directly. Pass the pinned base directory using M2-ISA-R's
 ```sh
 python -m m2isar.frontends.coredsl2.parser top.core_desc -I rv_base --infer-types --validate
 ```
+
+The ETISS support sets declare their CSR dependencies explicitly. Narrowing
+and signedness conversions at register, memory, and function boundaries are
+explicit so the CoreDSL source and inferred model pass strict validation.
+See [tests](tests/README.md) for execution checks at those boundaries.
