@@ -144,13 +144,16 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
+        // Truncate each sum to its lane before shifting. Snapshot all lanes
+        // before writing rd so aliased broadcast inputs retain their value.
         CV_AVG_H {
             encoding: 5'b00010 :: 1'b0 :: 1'b0 :: rs2[4:0] :: rs1[4:0] :: 3'b000 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.avg.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((signed)(X[rs1][15: 0] + X[rs2][15: 0]) >> 1)[15:0];
-                    X[rd][31:16] = ((signed)(X[rs1][31:16] + X[rs2][31:16]) >> 1)[15:0];
+                    unsigned<16> lane0 = ((signed<16>)(X[rs1][15: 0] + X[rs2][15: 0]) >> 1)[15:0];
+                    unsigned<16> lane1 = ((signed<16>)(X[rs1][31:16] + X[rs2][31:16]) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -159,8 +162,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avg.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((signed)(X[rs1][15: 0] + X[rs2][15:0]) >> 1)[15:0];
-                    X[rd][31:16] = ((signed)(X[rs1][31:16] + X[rs2][15:0]) >> 1)[15:0];
+                    unsigned<16> lane0 = ((signed<16>)(X[rs1][15: 0] + X[rs2][15:0]) >> 1)[15:0];
+                    unsigned<16> lane1 = ((signed<16>)(X[rs1][31:16] + X[rs2][15:0]) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -169,8 +173,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avg.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((signed)(X[rs1][15: 0] + ((unsigned<16>)((signed)Imm6))) >> 1)[15:0];
-                    X[rd][31:16] = ((signed)(X[rs1][31:16] + ((unsigned<16>)((signed)Imm6))) >> 1)[15:0];
+                    unsigned<16> lane0 = ((signed<16>)(X[rs1][15: 0] + ((unsigned<16>)((signed)Imm6))) >> 1)[15:0];
+                    unsigned<16> lane1 = ((signed<16>)(X[rs1][31:16] + ((unsigned<16>)((signed)Imm6))) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -179,10 +184,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avg.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((signed)(X[rs1][ 7: 0] + X[rs2][ 7: 0]) >> 1)[7:0];
-                    X[rd][15: 8] = ((signed)(X[rs1][15: 8] + X[rs2][15: 8]) >> 1)[7:0];
-                    X[rd][23:16] = ((signed)(X[rs1][23:16] + X[rs2][23:16]) >> 1)[7:0];
-                    X[rd][31:24] = ((signed)(X[rs1][31:24] + X[rs2][31:24]) >> 1)[7:0];
+                    unsigned<8> lane0 = ((signed<8>)(X[rs1][ 7: 0] + X[rs2][ 7: 0]) >> 1)[7:0];
+                    unsigned<8> lane1 = ((signed<8>)(X[rs1][15: 8] + X[rs2][15: 8]) >> 1)[7:0];
+                    unsigned<8> lane2 = ((signed<8>)(X[rs1][23:16] + X[rs2][23:16]) >> 1)[7:0];
+                    unsigned<8> lane3 = ((signed<8>)(X[rs1][31:24] + X[rs2][31:24]) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
@@ -191,10 +197,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avg.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((signed)(X[rs1][ 7: 0] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][15: 8] = ((signed)(X[rs1][15: 8] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][23:16] = ((signed)(X[rs1][23:16] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][31:24] = ((signed)(X[rs1][31:24] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane0 = ((signed<8>)(X[rs1][ 7: 0] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane1 = ((signed<8>)(X[rs1][15: 8] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane2 = ((signed<8>)(X[rs1][23:16] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane3 = ((signed<8>)(X[rs1][31:24] + X[rs2][7:0]) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
@@ -203,10 +210,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avg.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((signed)(X[rs1][ 7: 0] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
-                    X[rd][15: 8] = ((signed)(X[rs1][15: 8] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
-                    X[rd][23:16] = ((signed)(X[rs1][23:16] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
-                    X[rd][31:24] = ((signed)(X[rs1][31:24] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
+                    unsigned<8> lane0 = ((signed<8>)(X[rs1][ 7: 0] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
+                    unsigned<8> lane1 = ((signed<8>)(X[rs1][15: 8] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
+                    unsigned<8> lane2 = ((signed<8>)(X[rs1][23:16] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
+                    unsigned<8> lane3 = ((signed<8>)(X[rs1][31:24] + ((unsigned<8>)((signed)Imm6))) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
@@ -215,8 +223,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((unsigned)(X[rs1][15: 0] + X[rs2][15: 0]) >> 1)[15:0];
-                    X[rd][31:16] = ((unsigned)(X[rs1][31:16] + X[rs2][31:16]) >> 1)[15:0];
+                    unsigned<16> lane0 = ((unsigned<16>)(X[rs1][15: 0] + X[rs2][15: 0]) >> 1)[15:0];
+                    unsigned<16> lane1 = ((unsigned<16>)(X[rs1][31:16] + X[rs2][31:16]) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -225,8 +234,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((unsigned)(X[rs1][15: 0] + X[rs2][15:0]) >> 1)[15:0];
-                    X[rd][31:16] = ((unsigned)(X[rs1][31:16] + X[rs2][15:0]) >> 1)[15:0];
+                    unsigned<16> lane0 = ((unsigned<16>)(X[rs1][15: 0] + X[rs2][15:0]) >> 1)[15:0];
+                    unsigned<16> lane1 = ((unsigned<16>)(X[rs1][31:16] + X[rs2][15:0]) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -235,8 +245,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = ((unsigned)(X[rs1][15: 0] + ((unsigned<16>)Imm6)) >> 1)[15:0];
-                    X[rd][31:16] = ((unsigned)(X[rs1][31:16] + ((unsigned<16>)Imm6)) >> 1)[15:0];
+                    unsigned<16> lane0 = ((unsigned<16>)(X[rs1][15: 0] + ((unsigned<16>)Imm6)) >> 1)[15:0];
+                    unsigned<16> lane1 = ((unsigned<16>)(X[rs1][31:16] + ((unsigned<16>)Imm6)) >> 1)[15:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 16);
                 }
             }
         }
@@ -245,10 +256,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((unsigned)(X[rs1][ 7: 0] + X[rs2][ 7: 0]) >> 1)[7:0];
-                    X[rd][15: 8] = ((unsigned)(X[rs1][15: 8] + X[rs2][15: 8]) >> 1)[7:0];
-                    X[rd][23:16] = ((unsigned)(X[rs1][23:16] + X[rs2][23:16]) >> 1)[7:0];
-                    X[rd][31:24] = ((unsigned)(X[rs1][31:24] + X[rs2][31:24]) >> 1)[7:0];
+                    unsigned<8> lane0 = ((unsigned<8>)(X[rs1][ 7: 0] + X[rs2][ 7: 0]) >> 1)[7:0];
+                    unsigned<8> lane1 = ((unsigned<8>)(X[rs1][15: 8] + X[rs2][15: 8]) >> 1)[7:0];
+                    unsigned<8> lane2 = ((unsigned<8>)(X[rs1][23:16] + X[rs2][23:16]) >> 1)[7:0];
+                    unsigned<8> lane3 = ((unsigned<8>)(X[rs1][31:24] + X[rs2][31:24]) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
@@ -257,10 +269,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((unsigned)(X[rs1][ 7: 0] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][15: 8] = ((unsigned)(X[rs1][15: 8] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][23:16] = ((unsigned)(X[rs1][23:16] + X[rs2][7:0]) >> 1)[7:0];
-                    X[rd][31:24] = ((unsigned)(X[rs1][31:24] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane0 = ((unsigned<8>)(X[rs1][ 7: 0] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane1 = ((unsigned<8>)(X[rs1][15: 8] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane2 = ((unsigned<8>)(X[rs1][23:16] + X[rs2][7:0]) >> 1)[7:0];
+                    unsigned<8> lane3 = ((unsigned<8>)(X[rs1][31:24] + X[rs2][7:0]) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
@@ -269,10 +282,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.avgu.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = ((unsigned)(X[rs1][ 7: 0] + ((unsigned<8>)Imm6)) >> 1)[7:0];
-                    X[rd][15: 8] = ((unsigned)(X[rs1][15: 8] + ((unsigned<8>)Imm6)) >> 1)[7:0];
-                    X[rd][23:16] = ((unsigned)(X[rs1][23:16] + ((unsigned<8>)Imm6)) >> 1)[7:0];
-                    X[rd][31:24] = ((unsigned)(X[rs1][31:24] + ((unsigned<8>)Imm6)) >> 1)[7:0];
+                    unsigned<8> lane0 = ((unsigned<8>)(X[rs1][ 7: 0] + ((unsigned<8>)Imm6)) >> 1)[7:0];
+                    unsigned<8> lane1 = ((unsigned<8>)(X[rs1][15: 8] + ((unsigned<8>)Imm6)) >> 1)[7:0];
+                    unsigned<8> lane2 = ((unsigned<8>)(X[rs1][23:16] + ((unsigned<8>)Imm6)) >> 1)[7:0];
+                    unsigned<8> lane3 = ((unsigned<8>)(X[rs1][31:24] + ((unsigned<8>)Imm6)) >> 1)[7:0];
+                    X[rd] = ((unsigned<32>)lane0) | (((unsigned<32>)lane1) << 8) | (((unsigned<32>)lane2) << 16) | (((unsigned<32>)lane3) << 24);
                 }
             }
         }
