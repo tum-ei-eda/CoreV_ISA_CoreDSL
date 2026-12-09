@@ -1,7 +1,7 @@
 InstructionSet XCoreVBitmanip extends RV32I {
     instructions {
         // SOURCE FILE: instr_srcs/XCoreVALU_BitmanipI.txt
-        CV_EXTRACT {
+        CV_EXTRACT [[auto_unroll_imm]] {
             encoding: 2'b00 :: Luimm5[4:0] :: Iuimm5[4:0] :: rs1[4:0] :: 3'b000 :: rd[4:0] :: 7'b1011011;
             assembly: {"cv.extract", "{name(rd)}, {name(rs1)}, {Luimm5}, {Iuimm5}" };
             behavior: {

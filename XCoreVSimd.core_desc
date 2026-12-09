@@ -312,7 +312,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MIN_SCI_H {
+        CV_MIN_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b00100 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.min.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -349,7 +349,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MIN_SCI_B {
+        CV_MIN_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b00100 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.min.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -384,7 +384,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MINU_SCI_H {
+        CV_MINU_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b00101 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.minu.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -421,7 +421,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MINU_SCI_B {
+        CV_MINU_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b00101 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.minu.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -456,7 +456,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MAX_SCI_H {
+        CV_MAX_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b00110 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.max.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -493,7 +493,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MAX_SCI_B {
+        CV_MAX_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b00110 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.max.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -528,7 +528,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MAXU_SCI_H {
+        CV_MAXU_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b00111 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.maxu.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -565,7 +565,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_MAXU_SCI_B {
+        CV_MAXU_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b00111 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.maxu.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -600,7 +600,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SRL_SCI_H {
+        CV_SRL_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01000 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.srl.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -637,7 +637,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SRL_SCI_B {
+        CV_SRL_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01000 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.srl.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -672,7 +672,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SRA_SCI_H {
+        CV_SRA_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01001 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.sra.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -709,7 +709,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SRA_SCI_B {
+        CV_SRA_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01001 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.sra.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -744,7 +744,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SLL_SCI_H {
+        CV_SLL_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01010 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.sll.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -781,7 +781,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SLL_SCI_B {
+        CV_SLL_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01010 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.sll.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -815,7 +815,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_OR_SCI_H {
+        CV_OR_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01011 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.or.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -851,7 +851,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_OR_SCI_B {
+        CV_OR_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01011 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.or.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -885,7 +885,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_XOR_SCI_H {
+        CV_XOR_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01100 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.xor.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -921,7 +921,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_XOR_SCI_B {
+        CV_XOR_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01100 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.xor.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -955,7 +955,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_AND_SCI_H {
+        CV_AND_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b01101 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.and.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -991,7 +991,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_AND_SCI_B {
+        CV_AND_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b01101 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.and.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1480,7 +1480,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SHUFFLE_SCI_H {
+        CV_SHUFFLE_SCI_H [[auto_unroll_imm]] {
             encoding: 5'b11000 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b110 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.shuffle.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1513,7 +1513,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SHUFFLEI0_SCI_B {
+        CV_SHUFFLEI0_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b11000 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.shuffleI0.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1530,7 +1530,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SHUFFLEI1_SCI_B {
+        CV_SHUFFLEI1_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b11001 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.shuffleI1.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1547,7 +1547,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SHUFFLEI2_SCI_B {
+        CV_SHUFFLEI2_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b11010 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.shuffleI2.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1564,7 +1564,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_SHUFFLEI3_SCI_B {
+        CV_SHUFFLEI3_SCI_B [[auto_unroll_imm]] {
             encoding: 5'b11011 :: 1'b0 :: Imm6[0:0] :: Imm6[5:1] :: rs1[4:0] :: 3'b111 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.shuffleI3.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
