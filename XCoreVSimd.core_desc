@@ -295,8 +295,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] < (signed)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] < (signed)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] < (signed)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] < (signed)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -305,8 +306,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] < (signed)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] < (signed)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] < (signed)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] < (signed)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -315,8 +317,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] < (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][15: 0] : ((unsigned<16>)((signed)Imm6)));
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] < (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][31:16] : ((unsigned<16>)((signed)Imm6)));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] < (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][15: 0] : ((unsigned<16>)((signed)Imm6))));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] < (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][31:16] : ((unsigned<16>)((signed)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -325,10 +328,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] < (signed)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] < (signed)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] < (signed)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] < (signed)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] < (signed)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] < (signed)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -337,10 +341,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] < (signed)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] < (signed)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] < (signed)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] < (signed)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] < (signed)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] < (signed)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -349,10 +354,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.min.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][ 7: 0] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][15: 8] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][23:16] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][31:24] : ((unsigned<8>)((signed)Imm6)));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][ 7: 0] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][15: 8] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][23:16] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] < (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][31:24] : ((unsigned<8>)((signed)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -361,8 +367,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -371,8 +378,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -381,8 +389,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)((unsigned<16>)Imm6)) ? X[rs1][15: 0] : ((unsigned<16>)Imm6));
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)((unsigned<16>)Imm6)) ? X[rs1][31:16] : ((unsigned<16>)Imm6));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] < (unsigned)((unsigned<16>)Imm6)) ? X[rs1][15: 0] : ((unsigned<16>)Imm6)));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] < (unsigned)((unsigned<16>)Imm6)) ? X[rs1][31:16] : ((unsigned<16>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -391,10 +400,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -403,10 +413,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -415,10 +426,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.minu.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][ 7: 0] : ((unsigned<8>)Imm6));
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][15: 8] : ((unsigned<8>)Imm6));
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][23:16] : ((unsigned<8>)Imm6));
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][31:24] : ((unsigned<8>)Imm6));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][ 7: 0] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][15: 8] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][23:16] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] < (unsigned)((unsigned<8>)Imm6)) ? X[rs1][31:24] : ((unsigned<8>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -427,8 +439,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] > (signed)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] > (signed)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] > (signed)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] > (signed)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -437,8 +450,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] > (signed)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] > (signed)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] > (signed)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] > (signed)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -447,8 +461,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] > (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][15: 0] : ((unsigned<16>)((signed)Imm6)));
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] > (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][31:16] : ((unsigned<16>)((signed)Imm6)));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] > (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][15: 0] : ((unsigned<16>)((signed)Imm6))));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] > (signed)((unsigned<16>)((signed)Imm6))) ? X[rs1][31:16] : ((unsigned<16>)((signed)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -457,10 +472,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] > (signed)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] > (signed)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] > (signed)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] > (signed)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] > (signed)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] > (signed)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -469,10 +485,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] > (signed)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] > (signed)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] > (signed)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] > (signed)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] > (signed)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] > (signed)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -481,10 +498,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.max.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][ 7: 0] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][15: 8] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][23:16] : ((unsigned<8>)((signed)Imm6)));
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][31:24] : ((unsigned<8>)((signed)Imm6)));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][ 7: 0] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][15: 8] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][23:16] : ((unsigned<8>)((signed)Imm6))));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] > (signed)((unsigned<8>)((signed)Imm6))) ? X[rs1][31:24] : ((unsigned<8>)((signed)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -493,8 +511,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)X[rs2][15: 0]) ? X[rs1][15: 0] : X[rs2][15: 0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)X[rs2][31:16]) ? X[rs1][31:16] : X[rs2][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -503,8 +522,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)X[rs2][15:0]) ? X[rs1][15: 0] : X[rs2][15:0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)X[rs2][15:0]) ? X[rs1][31:16] : X[rs2][15:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -513,8 +533,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)((unsigned<16>)Imm6)) ? X[rs1][15: 0] : ((unsigned<16>)Imm6));
-                    X[rd][31:16] = (unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)((unsigned<16>)Imm6)) ? X[rs1][31:16] : ((unsigned<16>)Imm6));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][15: 0] > (unsigned)((unsigned<16>)Imm6)) ? X[rs1][15: 0] : ((unsigned<16>)Imm6)));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((unsigned)X[rs1][31:16] > (unsigned)((unsigned<16>)Imm6)) ? X[rs1][31:16] : ((unsigned<16>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -523,10 +544,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)X[rs2][ 7: 0]) ? X[rs1][ 7: 0] : X[rs2][ 7: 0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)X[rs2][15: 8]) ? X[rs1][15: 8] : X[rs2][15: 8]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)X[rs2][23:16]) ? X[rs1][23:16] : X[rs2][23:16]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)X[rs2][31:24]) ? X[rs1][31:24] : X[rs2][31:24]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -535,10 +557,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)X[rs2][7:0]) ? X[rs1][ 7: 0] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)X[rs2][7:0]) ? X[rs1][15: 8] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)X[rs2][7:0]) ? X[rs1][23:16] : X[rs2][7:0]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)X[rs2][7:0]) ? X[rs1][31:24] : X[rs2][7:0]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -547,10 +570,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.maxu.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][ 7: 0] : ((unsigned<8>)Imm6));
-                    X[rd][15: 8] = (unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][15: 8] : ((unsigned<8>)Imm6));
-                    X[rd][23:16] = (unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][23:16] : ((unsigned<8>)Imm6));
-                    X[rd][31:24] = (unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][31:24] : ((unsigned<8>)Imm6));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][ 7: 0] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][ 7: 0] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][15: 8] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][15: 8] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][23:16] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][23:16] : ((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((unsigned)X[rs1][31:24] > (unsigned)((unsigned<8>)Imm6)) ? X[rs1][31:24] : ((unsigned<8>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -559,8 +583,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] >> (X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] >> (X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] >> (((unsigned<4>)X[rs2][15: 0])));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] >> (((unsigned<4>)X[rs2][31:16])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -569,8 +594,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] >> (X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] >> (X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] >> (((unsigned<4>)X[rs2][15:0])));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] >> (((unsigned<4>)X[rs2][15:0])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -579,8 +605,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] >> (((unsigned<16>)Imm6));
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] >> (((unsigned<16>)Imm6));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] >> (((unsigned<4>)Imm6)));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] >> (((unsigned<4>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -589,10 +616,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] >> (X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] >> (X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] >> (X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] >> (X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] >> (((unsigned<3>)X[rs2][ 7: 0])));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] >> (((unsigned<3>)X[rs2][15: 8])));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] >> (((unsigned<3>)X[rs2][23:16])));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] >> (((unsigned<3>)X[rs2][31:24])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -601,10 +629,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] >> (X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] >> (X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] >> (X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] >> (X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] >> (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] >> (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] >> (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] >> (((unsigned<3>)X[rs2][7:0])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -613,10 +642,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.srl.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] >> (((unsigned<8>)Imm6));
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] >> (((unsigned<8>)Imm6));
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] >> (((unsigned<8>)Imm6));
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] >> (((unsigned<8>)Imm6));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] >> (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] >> (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] >> (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] >> (((unsigned<3>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -625,8 +655,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)((signed)X[rs1][15: 0] >> (X[rs2][15: 0]));
-                    X[rd][31:16] = (unsigned<16>)((signed)X[rs1][31:16] >> (X[rs2][31:16]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][15: 0] >> (((unsigned<4>)X[rs2][15: 0]))));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][31:16] >> (((unsigned<4>)X[rs2][31:16]))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -635,8 +666,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)((signed)X[rs1][15: 0] >> (X[rs2][15:0]));
-                    X[rd][31:16] = (unsigned<16>)((signed)X[rs1][31:16] >> (X[rs2][15:0]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][15: 0] >> (((unsigned<4>)X[rs2][15:0]))));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][31:16] >> (((unsigned<4>)X[rs2][15:0]))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -645,8 +677,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)((signed)X[rs1][15: 0] >> (((unsigned<16>)Imm6)));
-                    X[rd][31:16] = (unsigned<16>)((signed)X[rs1][31:16] >> (((unsigned<16>)Imm6)));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][15: 0] >> (((unsigned<4>)Imm6))));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed)X[rs1][31:16] >> (((unsigned<4>)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -655,10 +688,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)((signed)X[rs1][ 7: 0] >> (X[rs2][ 7: 0]));
-                    X[rd][15: 8] = (unsigned<8>)((signed)X[rs1][15: 8] >> (X[rs2][15: 8]));
-                    X[rd][23:16] = (unsigned<8>)((signed)X[rs1][23:16] >> (X[rs2][23:16]));
-                    X[rd][31:24] = (unsigned<8>)((signed)X[rs1][31:24] >> (X[rs2][31:24]));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][ 7: 0] >> (((unsigned<3>)X[rs2][ 7: 0]))));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][15: 8] >> (((unsigned<3>)X[rs2][15: 8]))));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][23:16] >> (((unsigned<3>)X[rs2][23:16]))));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][31:24] >> (((unsigned<3>)X[rs2][31:24]))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -667,10 +701,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)((signed)X[rs1][ 7: 0] >> (X[rs2][7:0]));
-                    X[rd][15: 8] = (unsigned<8>)((signed)X[rs1][15: 8] >> (X[rs2][7:0]));
-                    X[rd][23:16] = (unsigned<8>)((signed)X[rs1][23:16] >> (X[rs2][7:0]));
-                    X[rd][31:24] = (unsigned<8>)((signed)X[rs1][31:24] >> (X[rs2][7:0]));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][ 7: 0] >> (((unsigned<3>)X[rs2][7:0]))));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][15: 8] >> (((unsigned<3>)X[rs2][7:0]))));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][23:16] >> (((unsigned<3>)X[rs2][7:0]))));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][31:24] >> (((unsigned<3>)X[rs2][7:0]))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -679,10 +714,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sra.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)((signed)X[rs1][ 7: 0] >> (((unsigned<8>)Imm6)));
-                    X[rd][15: 8] = (unsigned<8>)((signed)X[rs1][15: 8] >> (((unsigned<8>)Imm6)));
-                    X[rd][23:16] = (unsigned<8>)((signed)X[rs1][23:16] >> (((unsigned<8>)Imm6)));
-                    X[rd][31:24] = (unsigned<8>)((signed)X[rs1][31:24] >> (((unsigned<8>)Imm6)));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][ 7: 0] >> (((unsigned<3>)Imm6))));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][15: 8] >> (((unsigned<3>)Imm6))));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][23:16] >> (((unsigned<3>)Imm6))));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)((signed)X[rs1][31:24] >> (((unsigned<3>)Imm6))));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -691,8 +727,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] << (X[rs2][15: 0]);
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] << (X[rs2][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] << (((unsigned<4>)X[rs2][15: 0])));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] << (((unsigned<4>)X[rs2][31:16])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -701,8 +738,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] << (X[rs2][15:0]);
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] << (X[rs2][15:0]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] << (((unsigned<4>)X[rs2][15:0])));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] << (((unsigned<4>)X[rs2][15:0])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -711,8 +749,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned)X[rs1][15: 0] << (((unsigned<16>)Imm6));
-                    X[rd][31:16] = (unsigned)X[rs1][31:16] << (((unsigned<16>)Imm6));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned)X[rs1][15: 0] << (((unsigned<4>)Imm6)));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned)X[rs1][31:16] << (((unsigned<4>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -721,10 +760,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] << (X[rs2][ 7: 0]);
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] << (X[rs2][15: 8]);
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] << (X[rs2][23:16]);
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] << (X[rs2][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] << (((unsigned<3>)X[rs2][ 7: 0])));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] << (((unsigned<3>)X[rs2][15: 8])));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] << (((unsigned<3>)X[rs2][23:16])));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] << (((unsigned<3>)X[rs2][31:24])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -733,10 +773,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] << (X[rs2][7:0]);
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] << (X[rs2][7:0]);
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] << (X[rs2][7:0]);
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] << (X[rs2][7:0]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] << (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] << (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] << (((unsigned<3>)X[rs2][7:0])));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] << (((unsigned<3>)X[rs2][7:0])));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -745,10 +786,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.sll.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned)X[rs1][ 7: 0] << (((unsigned<8>)Imm6));
-                    X[rd][15: 8] = (unsigned)X[rs1][15: 8] << (((unsigned<8>)Imm6));
-                    X[rd][23:16] = (unsigned)X[rs1][23:16] << (((unsigned<8>)Imm6));
-                    X[rd][31:24] = (unsigned)X[rs1][31:24] << (((unsigned<8>)Imm6));
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned)X[rs1][ 7: 0] << (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned)X[rs1][15: 8] << (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned)X[rs1][23:16] << (((unsigned<3>)Imm6)));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned)X[rs1][31:24] << (((unsigned<3>)Imm6)));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -767,8 +809,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.or.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] | X[rs2][15:0])[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] | X[rs2][15:0])[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] | X[rs2][15:0])[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] | X[rs2][15:0])[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -777,8 +820,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.or.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] | ((unsigned<16>)((signed)Imm6)))[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] | ((unsigned<16>)((signed)Imm6)))[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] | ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] | ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -799,10 +843,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.or.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] | X[rs2][7:0])[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] | X[rs2][7:0])[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] | X[rs2][7:0])[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] | X[rs2][7:0])[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] | X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] | X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] | X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] | X[rs2][7:0])[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -811,10 +856,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.or.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] | ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] | ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] | ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] | ((unsigned<8>)((signed)Imm6)))[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] | ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] | ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] | ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] | ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -833,8 +879,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.xor.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] ^ X[rs2][15:0])[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] ^ X[rs2][15:0])[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] ^ X[rs2][15:0])[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] ^ X[rs2][15:0])[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -843,8 +890,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.xor.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] ^ ((unsigned<16>)((signed)Imm6)))[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] ^ ((unsigned<16>)((signed)Imm6)))[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] ^ ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] ^ ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -865,10 +913,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.xor.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] ^ X[rs2][7:0])[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] ^ X[rs2][7:0])[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] ^ X[rs2][7:0])[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] ^ X[rs2][7:0])[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] ^ X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] ^ X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] ^ X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] ^ X[rs2][7:0])[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -877,10 +926,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.xor.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] ^ ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] ^ ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] ^ ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] ^ ((unsigned<8>)((signed)Imm6)))[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] ^ ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] ^ ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] ^ ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] ^ ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -899,8 +949,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.and.sc.h", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] & X[rs2][15:0])[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] & X[rs2][15:0])[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] & X[rs2][15:0])[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] & X[rs2][15:0])[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -909,8 +960,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.and.sci.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (X[rs1][15: 0] & ((unsigned<16>)((signed)Imm6)))[15:0];
-                    X[rd][31:16] = (X[rs1][31:16] & ((unsigned<16>)((signed)Imm6)))[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((X[rs1][15: 0] & ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((X[rs1][31:16] & ((unsigned<16>)((signed)Imm6)))[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -931,10 +983,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.and.sc.b", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] & X[rs2][7:0])[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] & X[rs2][7:0])[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] & X[rs2][7:0])[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] & X[rs2][7:0])[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] & X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] & X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] & X[rs2][7:0])[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] & X[rs2][7:0])[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -943,10 +996,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.and.sci.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (X[rs1][ 7: 0] & ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][15: 8] = (X[rs1][15: 8] & ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][23:16] = (X[rs1][23:16] & ((unsigned<8>)((signed)Imm6)))[7:0];
-                    X[rd][31:24] = (X[rs1][31:24] & ((unsigned<8>)((signed)Imm6)))[7:0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((X[rs1][ 7: 0] & ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((X[rs1][15: 8] & ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((X[rs1][23:16] & ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((X[rs1][31:24] & ((unsigned<8>)((signed)Imm6)))[7:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -955,8 +1009,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.abs.h", "{name(rd)}, {name(rs1)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (unsigned<16>)(((signed)X[rs1][15: 0] < 0) ? (-X[rs1][15: 0])[16-1:0] : X[rs1][15: 0]);
-                    X[rd][31:16] = (unsigned<16>)(((signed)X[rs1][31:16] < 0) ? (-X[rs1][31:16])[16-1:0] : X[rs1][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][15: 0] < 0) ? (-X[rs1][15: 0])[16-1:0] : X[rs1][15: 0]));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(((signed)X[rs1][31:16] < 0) ? (-X[rs1][31:16])[16-1:0] : X[rs1][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -965,10 +1020,11 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.abs.b", "{name(rd)}, {name(rs1)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][ 7: 0] = (unsigned<8>)(((signed)X[rs1][ 7: 0] < 0) ? (-X[rs1][ 7: 0])[8-1:0] : X[rs1][ 7: 0]);
-                    X[rd][15: 8] = (unsigned<8>)(((signed)X[rs1][15: 8] < 0) ? (-X[rs1][15: 8])[8-1:0] : X[rs1][15: 8]);
-                    X[rd][23:16] = (unsigned<8>)(((signed)X[rs1][23:16] < 0) ? (-X[rs1][23:16])[8-1:0] : X[rs1][23:16]);
-                    X[rd][31:24] = (unsigned<8>)(((signed)X[rs1][31:24] < 0) ? (-X[rs1][31:24])[8-1:0] : X[rs1][31:24]);
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][ 7: 0] < 0) ? (-X[rs1][ 7: 0])[8-1:0] : X[rs1][ 7: 0]));
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][15: 8] < 0) ? (-X[rs1][15: 8])[8-1:0] : X[rs1][15: 8]));
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][23:16] < 0) ? (-X[rs1][23:16])[8-1:0] : X[rs1][23:16]));
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((unsigned<8>)(((signed)X[rs1][31:24] < 0) ? (-X[rs1][31:24])[8-1:0] : X[rs1][31:24]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1418,8 +1474,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 if (rd != 0) {
                     unsigned<5> base_lo = (unsigned<5>)(seal5_src2[ 0] * 16);
                     unsigned<5> base_hi = (unsigned<5>)(seal5_src2[16] * 16);
-                    X[rd][15: 0] = seal5_src1[base_lo + 15 : base_lo];
-                    X[rd][31:16] = seal5_src1[base_hi + 15 : base_hi];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(seal5_src1[base_lo + 15 : base_lo]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(seal5_src1[base_hi + 15 : base_hi]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -1431,8 +1488,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 if (rd != 0) {
                     unsigned<5> base_lo = (unsigned<5>)(Imm6[ 0] * 16);
                     unsigned<5> base_hi = (unsigned<5>)(Imm6[1] * 16);
-                    X[rd][15: 0] = seal5_src1[base_lo + 15 : base_lo];
-                    X[rd][31:16] = seal5_src1[base_hi + 15 : base_hi];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(seal5_src1[base_lo + 15 : base_lo]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(seal5_src1[base_hi + 15 : base_hi]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -1447,10 +1505,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base1 = (unsigned<5>)(seal5_src2[ 9: 8] * 8);
                     unsigned<5> base2 = (unsigned<5>)(seal5_src2[17:16] * 8);
                     unsigned<5> base3 = (unsigned<5>)(seal5_src2[25:24] * 8);
-                    X[rd][ 7: 0] = seal5_src1[base0 + 7 : base0];
-                    X[rd][15: 8] = seal5_src1[base1 + 7 : base1];
-                    X[rd][23:16] = seal5_src1[base2 + 7 : base2];
-                    X[rd][31:24] = seal5_src1[base3 + 7 : base3];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src1[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)(seal5_src1[base3 + 7 : base3]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1463,10 +1522,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base0 = (unsigned<5>)(Imm6[1:0] * 8);
                     unsigned<5> base1 = (unsigned<5>)(Imm6[3:2] * 8);
                     unsigned<5> base2 = (unsigned<5>)(Imm6[5:4] * 8);
-                    X[rd][ 7: 0] = seal5_src1[base0 + 7 : base0];
-                    X[rd][15: 8] = seal5_src1[base1 + 7 : base1];
-                    X[rd][23:16] = seal5_src1[base2 + 7 : base2];
-                    X[rd][31:24] = seal5_src1[ 7: 0];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src1[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)(seal5_src1[ 7: 0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1479,10 +1539,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base0 = (unsigned<5>)(Imm6[1:0] * 8);
                     unsigned<5> base1 = (unsigned<5>)(Imm6[3:2] * 8);
                     unsigned<5> base2 = (unsigned<5>)(Imm6[5:4] * 8);
-                    X[rd][ 7: 0] = seal5_src1[base0 + 7 : base0];
-                    X[rd][15: 8] = seal5_src1[base1 + 7 : base1];
-                    X[rd][23:16] = seal5_src1[base2 + 7 : base2];
-                    X[rd][31:24] = seal5_src1[15: 8];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src1[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)(seal5_src1[15: 8]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1495,10 +1556,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base0 = (unsigned<5>)(Imm6[1:0] * 8);
                     unsigned<5> base1 = (unsigned<5>)(Imm6[3:2] * 8);
                     unsigned<5> base2 = (unsigned<5>)(Imm6[5:4] * 8);
-                    X[rd][ 7: 0] = seal5_src1[base0 + 7 : base0];
-                    X[rd][15: 8] = seal5_src1[base1 + 7 : base1];
-                    X[rd][23:16] = seal5_src1[base2 + 7 : base2];
-                    X[rd][31:24] = seal5_src1[23:16];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src1[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)(seal5_src1[23:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1511,10 +1573,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base0 = (unsigned<5>)(Imm6[1:0] * 8);
                     unsigned<5> base1 = (unsigned<5>)(Imm6[3:2] * 8);
                     unsigned<5> base2 = (unsigned<5>)(Imm6[5:4] * 8);
-                    X[rd][ 7: 0] = seal5_src1[base0 + 7 : base0];
-                    X[rd][15: 8] = seal5_src1[base1 + 7 : base1];
-                    X[rd][23:16] = seal5_src1[base2 + 7 : base2];
-                    X[rd][31:24] = seal5_src1[31:24];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src1[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)(seal5_src1[31:24]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1530,8 +1593,9 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> select_hi = seal5_src2[17];
                     unsigned<5> base_lo = (unsigned<5>)(seal5_src2[ 0] * 16);
                     unsigned<5> base_hi = (unsigned<5>)(seal5_src2[16] * 16);
-                    X[rd][15: 0] = (select_lo ? seal5_src1 : seal5_old_rd)[base_lo + 15 : base_lo];
-                    X[rd][31:16] = (select_hi ? seal5_src1 : seal5_old_rd)[base_hi + 15 : base_hi];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((select_lo ? seal5_src1 : seal5_old_rd)[base_lo + 15 : base_lo]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((select_hi ? seal5_src1 : seal5_old_rd)[base_hi + 15 : base_hi]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -1551,10 +1615,11 @@ InstructionSet XCoreVSimd extends RV32I {
                     unsigned<5> base1 = (unsigned<5>)(seal5_src2[ 9: 8] * 8);
                     unsigned<5> base2 = (unsigned<5>)(seal5_src2[17:16] * 8);
                     unsigned<5> base3 = (unsigned<5>)(seal5_src2[25:24] * 8);
-                    X[rd][ 7: 0] = (select0 ? seal5_src1 : seal5_old_rd)[base0 + 7 : base0];
-                    X[rd][15: 8] = (select1 ? seal5_src1 : seal5_old_rd)[base1 + 7 : base1];
-                    X[rd][23:16] = (select2 ? seal5_src1 : seal5_old_rd)[base2 + 7 : base2];
-                    X[rd][31:24] = (select3 ? seal5_src1 : seal5_old_rd)[base3 + 7 : base3];
+                    unsigned<8> seal5_lane0 = (unsigned<8>)((select0 ? seal5_src1 : seal5_old_rd)[base0 + 7 : base0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)((select1 ? seal5_src1 : seal5_old_rd)[base1 + 7 : base1]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)((select2 ? seal5_src1 : seal5_old_rd)[base2 + 7 : base2]);
+                    unsigned<8> seal5_lane3 = (unsigned<8>)((select3 ? seal5_src1 : seal5_old_rd)[base3 + 7 : base3]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 16) | (((unsigned<32>)seal5_lane3) << 24);
                 }
             }
         }
@@ -1565,8 +1630,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = seal5_src1[15: 0];
-                    X[rd][15: 0] = seal5_src2[15: 0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(seal5_src1[15: 0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(seal5_src2[15: 0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 16) | (((unsigned<32>)seal5_lane1) << 0);
                 }
             }
         }
@@ -1577,8 +1643,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = seal5_src1[31:16];
-                    X[rd][15: 0] = seal5_src2[31:16];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(seal5_src1[31:16]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(seal5_src2[31:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 16) | (((unsigned<32>)seal5_lane1) << 0);
                 }
             }
         }
@@ -1590,9 +1657,10 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src2 = X[rs2];
                 unsigned<32> seal5_old_rd = X[rd];
                 if (rd != 0) {
-                    X[rd][31:24] = seal5_src1[ 7: 0];
-                    X[rd][23:16] = seal5_src2[ 7: 0];
-                    X[rd][15:0] = seal5_old_rd[15:0];  // explicit copy to detect inout properly
+                    unsigned<8> seal5_lane0 = (unsigned<8>)(seal5_src1[ 7: 0]);
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src2[ 7: 0]);
+                    unsigned<16> seal5_lane2 = (unsigned<16>)(seal5_old_rd[15:0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 24) | (((unsigned<32>)seal5_lane1) << 16) | (((unsigned<32>)seal5_lane2) << 0);  // explicit copy to detect inout properly
                 }
             }
         }
@@ -1604,9 +1672,10 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src2 = X[rs2];
                 unsigned<32> seal5_old_rd = X[rd];
                 if (rd != 0) {
-                    X[rd][31:16] = seal5_old_rd[31:16];  // explicit copy to detect inout properly
-                    X[rd][15: 8] = seal5_src1[ 7: 0];
-                    X[rd][ 7: 0] = seal5_src2[ 7: 0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(seal5_old_rd[31:16]);  // explicit copy to detect inout properly
+                    unsigned<8> seal5_lane1 = (unsigned<8>)(seal5_src1[ 7: 0]);
+                    unsigned<8> seal5_lane2 = (unsigned<8>)(seal5_src2[ 7: 0]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 16) | (((unsigned<32>)seal5_lane1) << 8) | (((unsigned<32>)seal5_lane2) << 0);
                 }
             }
         }
@@ -2277,8 +2346,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.r", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (((signed)X[rs1][15: 0] * (signed)X[rs2][15: 0] - (signed)X[rs1][31:16] * (signed)X[rs2][31:16]) >> 15)[15:0];
-                    X[rd][31:16] = X[rd][31:16];  // explicit copy to detect inout properly
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][15:0]) - ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][31:16]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(seal5_product >> 15));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(X[rd][31:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2287,8 +2358,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.r.div2", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (((signed)X[rs1][15: 0] * (signed)X[rs2][15: 0] - (signed)X[rs1][31:16] * (signed)X[rs2][31:16]) >> 16)[15:0];
-                    X[rd][31:16] = X[rd][31:16];  // explicit copy to detect inout properly
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][15:0]) - ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][31:16]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(seal5_product >> 16));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(X[rd][31:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2297,8 +2370,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.r.div4", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (((signed)X[rs1][15: 0] * (signed)X[rs2][15: 0] - (signed)X[rs1][31:16] * (signed)X[rs2][31:16]) >> 17)[15:0];
-                    X[rd][31:16] = X[rd][31:16];  // explicit copy to detect inout properly
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][15:0]) - ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][31:16]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(seal5_product >> 17));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(X[rd][31:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2307,8 +2382,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.r.div8", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = (((signed)X[rs1][15: 0] * (signed)X[rs2][15: 0] - (signed)X[rs1][31:16] * (signed)X[rs2][31:16]) >> 18)[15:0];
-                    X[rd][31:16] = X[rd][31:16];  // explicit copy to detect inout properly
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][15:0]) - ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][31:16]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)(seal5_product >> 18));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)(X[rd][31:16]);
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2317,8 +2394,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.i", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15:0] = X[rd][15:0];  // explicit copy to detect inout properly
-                    X[rd][31:16] = (((signed)X[rs1][15: 0] * (signed)X[rs2][31:16] - (signed)X[rs1][31:16] * (signed)X[rs2][15: 0]) >> 15)[15:0];
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][31:16]) + ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][15:0]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(X[rd][15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(seal5_product >> 15));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2327,8 +2406,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.i.div2", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15:0] = X[rd][15:0];  // explicit copy to detect inout properly
-                    X[rd][31:16] = (((signed)X[rs1][15: 0] * (signed)X[rs2][31:16] - (signed)X[rs1][31:16] * (signed)X[rs2][15: 0]) >> 16)[15:0];
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][31:16]) + ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][15:0]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(X[rd][15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(seal5_product >> 16));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2337,8 +2418,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.i.div4", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15:0] = X[rd][15:0];  // explicit copy to detect inout properly
-                    X[rd][31:16] = (((signed)X[rs1][15: 0] * (signed)X[rs2][31:16] - (signed)X[rs1][31:16] * (signed)X[rs2][15: 0]) >> 17)[15:0];
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][31:16]) + ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][15:0]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(X[rd][15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(seal5_product >> 17));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2347,8 +2430,10 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxmul.i.div8", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15:0] = X[rd][15:0];  // explicit copy to detect inout properly
-                    X[rd][31:16] = (((signed)X[rs1][15: 0] * (signed)X[rs2][31:16] - (signed)X[rs1][31:16] * (signed)X[rs2][15: 0]) >> 18)[15:0];
+                    signed<32> seal5_product = (signed<32>)(((signed<16>)X[rs1][15:0]) * ((signed<16>)X[rs2][31:16]) + ((signed<16>)X[rs1][31:16]) * ((signed<16>)X[rs2][15:0]));
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(X[rd][15:0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(seal5_product >> 18));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2357,8 +2442,9 @@ InstructionSet XCoreVSimd extends RV32I {
             assembly: {"cv.cplxconj", "{name(rd)}, {name(rs1)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd][15: 0] = X[rs1][15: 0];
-                    X[rd][31:16] = (unsigned<16>)(-X[rs1][31:16]);
+                    unsigned<16> seal5_lane0 = (unsigned<16>)(X[rs1][15: 0]);
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)(-X[rs1][31:16]));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2369,7 +2455,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = (seal5_src2[15: 0] - seal5_src1[31:16])[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src1[31:16] - seal5_src2[31:16]) >> 0));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src2[15:0] - seal5_src1[15:0]) >> 0));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2380,7 +2468,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = ((signed)((seal5_src2[15: 0] - seal5_src1[31:16])[15:0]) >> 1)[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src1[31:16] - seal5_src2[31:16]) >> 1));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src2[15:0] - seal5_src1[15:0]) >> 1));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2391,7 +2481,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = ((signed)((seal5_src2[15: 0] - seal5_src1[31:16])[15:0]) >> 2)[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src1[31:16] - seal5_src2[31:16]) >> 2));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src2[15:0] - seal5_src1[15:0]) >> 2));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }
@@ -2402,7 +2494,9 @@ InstructionSet XCoreVSimd extends RV32I {
                 unsigned<32> seal5_src1 = X[rs1];
                 unsigned<32> seal5_src2 = X[rs2];
                 if (rd != 0) {
-                    X[rd][31:16] = ((signed)((seal5_src2[15: 0] - seal5_src1[31:16])[15:0]) >> 3)[15:0];
+                    unsigned<16> seal5_lane0 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src1[31:16] - seal5_src2[31:16]) >> 3));
+                    unsigned<16> seal5_lane1 = (unsigned<16>)((unsigned<16>)((signed<16>)(seal5_src2[15:0] - seal5_src1[15:0]) >> 3));
+                    X[rd] = (((unsigned<32>)seal5_lane0) << 0) | (((unsigned<32>)seal5_lane1) << 16);
                 }
             }
         }

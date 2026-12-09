@@ -6,7 +6,11 @@ InstructionSet XCoreVBitmanip extends RV32I {
             assembly: {"cv.extract", "{name(rd)}, {name(rs1)}, {Luimm5}, {Iuimm5}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd] = (unsigned<XLEN>)((signed<32>)(((X[rs1] >> Iuimm5) & ((2 << Luimm5) - 1)) << (31 - Luimm5)) >> (31 - Luimm5));
+                    unsigned<5> seal5_shift = (unsigned<5>)(31 - Luimm5);
+                    unsigned<32> seal5_mask = ((unsigned<32>)2 << Luimm5) - (unsigned<32>)1;
+                    unsigned<32> seal5_selected = (X[rs1] >> Iuimm5) & seal5_mask;
+                    unsigned<32> seal5_aligned = seal5_selected << seal5_shift;
+                    X[rd] = (unsigned<32>)((signed<32>)seal5_aligned >> seal5_shift);
                 }
             }
         }
