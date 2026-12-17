@@ -1028,7 +1028,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_EXTRACT_H {
+        CV_EXTRACT_H [[auto_unroll_imm]] {
             encoding: 5'b10111 :: 1'b0 :: Imm6[0:0] :: 5'b00000 :: rs1[4:0] :: 3'b000 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.extract.h", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1038,7 +1038,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_EXTRACT_B {
+        CV_EXTRACT_B [[auto_unroll_imm]] {
             encoding: 5'b10111 :: 1'b0 :: Imm6[0:0] :: 4'b0000 :: Imm6[1:1] :: rs1[4:0] :: 3'b001 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.extract.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
@@ -1058,7 +1058,7 @@ InstructionSet XCoreVSimd extends RV32I {
                 }
             }
         }
-        CV_EXTRACTU_B {
+        CV_EXTRACTU_B [[auto_unroll_imm]] {
             encoding: 5'b10111 :: 1'b0 :: Imm6[0:0] :: 4'b0000 :: Imm6[1:1] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b1111011;
             assembly: {"cv.extractu.b", "{name(rd)}, {name(rs1)}, {Imm6}" };
             behavior: {
