@@ -59,50 +59,55 @@ InstructionSet XCoreVMem extends RV32I {
             encoding: 7'b0000000 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0101011;
             assembly: {"cv.lb", "{name(rd)}, ({name(rs1)}), {name(rs2)}"};
             behavior: {
-                unsigned<XLEN> load_address = X[rs1];  // TODO: signed?
+                unsigned<XLEN> load_address = X[rs1];
+                unsigned<XLEN> next_base = (unsigned<XLEN>)(load_address + X[rs2]);
                 signed<8> res = (signed<8>)MEM[load_address];
                 if(rd != 0) X[rd] = (unsigned<XLEN>)res;
-                X[rs1] = (unsigned<32>)(X[rs1] + ((signed)X[rs2]));
+                X[rs1] = next_base;
             }
         }
         CV_LBU_rr_inc {
             encoding: 7'b0001000 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0101011;
             assembly: {"cv.lbu", "{name(rd)}, ({name(rs1)}), {name(rs2)}"};
             behavior: {
-                unsigned<XLEN> load_address = X[rs1];  // TODO: signed?
+                unsigned<XLEN> load_address = X[rs1];
+                unsigned<XLEN> next_base = (unsigned<XLEN>)(load_address + X[rs2]);
                 unsigned<8> res = (unsigned<8>)MEM[load_address];
                 if(rd != 0) X[rd] = (unsigned<XLEN>)res;
-                X[rs1] = (unsigned<32>)(X[rs1] + ((signed)X[rs2]));
+                X[rs1] = next_base;
             }
         }
         CV_LH_rr_inc {
             encoding: 7'b0000001 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0101011;
             assembly: {"cv.lh", "{name(rd)}, ({name(rs1)}), {name(rs2)}"};
             behavior: {
-                unsigned<XLEN> load_address = X[rs1];  // TODO: signed?
+                unsigned<XLEN> load_address = X[rs1];
+                unsigned<XLEN> next_base = (unsigned<XLEN>)(load_address + X[rs2]);
                 signed<16> res = (signed<16>)MEM[load_address + 1:load_address];
                 if(rd != 0) X[rd] = (unsigned<XLEN>)res;
-                X[rs1] = (unsigned<32>)(X[rs1] + ((signed)X[rs2]));
+                X[rs1] = next_base;
             }
         }
         CV_LHU_rr_inc {
             encoding: 7'b0001001 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0101011;
             assembly: {"cv.lhu", "{name(rd)}, ({name(rs1)}), {name(rs2)}"};
             behavior: {
-                unsigned<XLEN> load_address = X[rs1];  // TODO: signed?
+                unsigned<XLEN> load_address = X[rs1];
+                unsigned<XLEN> next_base = (unsigned<XLEN>)(load_address + X[rs2]);
                 unsigned<16> res = (unsigned<16>)MEM[load_address + 1:load_address];
                 if(rd != 0) X[rd] = (unsigned<XLEN>)res;
-                X[rs1] = (unsigned<32>)(X[rs1] + ((signed)X[rs2]));
+                X[rs1] = next_base;
             }
         }
         CV_LW_rr_inc {
             encoding: 7'b0000010 :: rs2[4:0] :: rs1[4:0] :: 3'b011 :: rd[4:0] :: 7'b0101011;
             assembly: {"cv.lw", "{name(rd)}, ({name(rs1)}), {name(rs2)}"};
             behavior: {
-                unsigned<XLEN> load_address = X[rs1];  // TODO: signed?
+                unsigned<XLEN> load_address = X[rs1];
+                unsigned<XLEN> next_base = (unsigned<XLEN>)(load_address + X[rs2]);
                 signed<32> res = (signed<32>)MEM[load_address + 3:load_address];
                 if(rd != 0) X[rd] = (unsigned<XLEN>)res;
-                X[rs1] = (unsigned<32>)(X[rs1] + ((signed)X[rs2]));
+                X[rs1] = next_base;
             }
         }
         CV_LB_rr {

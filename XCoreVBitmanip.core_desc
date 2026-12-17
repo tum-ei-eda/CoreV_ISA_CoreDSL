@@ -7,9 +7,9 @@ InstructionSet XCoreVBitmanip extends RV32I {
             behavior: {
                 if (rd != 0) {
                     unsigned<5> seal5_shift = (unsigned<5>)(31 - Luimm5);
-                    unsigned<32> seal5_mask = ((unsigned<32>)2 << Luimm5) - (unsigned<32>)1;
-                    unsigned<32> seal5_selected = (X[rs1] >> Iuimm5) & seal5_mask;
-                    unsigned<32> seal5_aligned = seal5_selected << seal5_shift;
+                    // Replicate bit 31 for signed fields extending past the source word.
+                    unsigned<32> shifted = (unsigned<32>)((signed<32>)X[rs1] >> Iuimm5);
+                    unsigned<32> seal5_aligned = shifted << seal5_shift;
                     X[rd] = (unsigned<32>)((signed<32>)seal5_aligned >> seal5_shift);
                 }
             }
@@ -143,16 +143,13 @@ InstructionSet XCoreVBitmanip extends RV32I {
             encoding: 2'b11 :: 3'b000 :: Luimm2[1:0] :: Iuimm5[4:0] :: rs1[4:0] :: 3'b001 :: rd[4:0] :: 7'b1011011;
             assembly: {"cv.bitrev", "{name(rd)}, {name(rs1)}, {Luimm2}, {Iuimm5}" };
             behavior: {
-                // Warning: UNTESTED
                 if (rd != 0) {
                     unsigned<32> source = X[rs1] << Iuimm5;
                     unsigned<32> result = 0;
 
                     unsigned<3> groupWidth = 1;
-                    unsigned<3> firstWidth = 1;
                     unsigned<6> sourceBase = 0;
                     unsigned<6> destinationBase = 0;
-                    unsigned<6> chunkWidth = 0;
                     unsigned<6> i = 0;
 
                     // Is3 == 3 behaves like Is3 == 0.
@@ -160,21 +157,16 @@ InstructionSet XCoreVBitmanip extends RV32I {
                         groupWidth = 2;
                     } else if (Luimm2 == 2) {
                         groupWidth = 3;
+                        // Radix 8 uses ten full groups from bits 31:2.
+                        sourceBase = 2;
                     }
-
-                    firstWidth = 32 % groupWidth;
-                    if (firstWidth == 0) {
-                        firstWidth = groupWidth;
-                    }
-
-                    chunkWidth = firstWidth;
 
                     while (sourceBase < 32) {
-                        destinationBase = (unsigned<6>)(32 - sourceBase - chunkWidth);
+                        destinationBase = (unsigned<6>)(32 - sourceBase - groupWidth);
                         i = 0;
 
                         // Preserve the bit order within each group.
-                        while (i < chunkWidth) {
+                        while (i < groupWidth) {
                             if (((source >> (sourceBase + i)) & 1) != 0) {
                                 result = result |
                                          (1 << (destinationBase + i));
@@ -182,8 +174,7 @@ InstructionSet XCoreVBitmanip extends RV32I {
                             i = (unsigned<6>)(i + 1);
                         }
 
-                        sourceBase = (unsigned<6>)(sourceBase + chunkWidth);
-                        chunkWidth = groupWidth;
+                        sourceBase = (unsigned<6>)(sourceBase + groupWidth);
                     }
 
                     X[rd] = result;
@@ -196,7 +187,10 @@ InstructionSet XCoreVBitmanip extends RV32I {
             assembly: {"cv.extractr", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd] = (unsigned<XLEN>)((signed<32>)(((X[rs1] >> X[rs2][31: 0][4:0]) & ((2 << X[rs2][31: 0][9:5]) - 1)) << (31 - X[rs2][31: 0][9:5])) >> (31 - X[rs2][31: 0][9:5]));
+                    unsigned<5> offset = X[rs2][4:0];
+                    unsigned<5> shift = (unsigned<5>)(31 - X[rs2][9:5]);
+                    unsigned<32> shifted = (unsigned<32>)((signed<32>)X[rs1] >> offset);
+                    X[rd] = (unsigned<32>)((signed<32>)(shifted << shift) >> shift);
                 }
             }
         }

@@ -58,7 +58,7 @@ selection. It exposes the Embench-style `initialise_benchmark`, `warm_caches`,
 that calls `benchmark()` and checks `verify_benchmark(result)`; compile the
 fixture with RV32IM/ILP32 GCC, not with CORE-V optimizations enabled.
 
-Expected output is `COREV_CHECKS checks=4592 failures=0`, and verification must
+Expected output is `COREV_CHECKS checks=4596 failures=0`, and verification must
 return true. Coverage includes signed/unsigned clipping (every immediate and
 register bounds with bit 31 set), negative branch immediates, bit manipulation,
 in-place halfword/byte shuffles, all halfword shuffle immediate selectors and

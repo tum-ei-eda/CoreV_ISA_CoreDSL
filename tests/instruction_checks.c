@@ -23,6 +23,8 @@ CLIP(16) CLIP(17) CLIP(18) CLIP(19) CLIP(20) CLIP(21) CLIP(22) CLIP(23)
 CLIP(24) CLIP(25) CLIP(26) CLIP(27) CLIP(28) CLIP(29) CLIP(30) CLIP(31)
 RAW(clipr, R(0x3a, 3, 0x2b))
 RAW(clipur, R(0x3b, 3, 0x2b))
+RAW(extract_full_at_1, (0x3e10005bu | REGISTERS))
+RAW(extractr, R(0x18, 3, 0x2b))
 RAW(ror, R(0x20, 3, 0x2b))
 RAW(ff1, R(0x21, 3, 0x2b) & ~(31u << 20))
 RAW(fl1, R(0x22, 3, 0x2b) & ~(31u << 20))
@@ -94,10 +96,8 @@ static uint32_t clamp(uint32_t x, int32_t lo, int32_t hi) {
 static uint32_t reverse_groups(uint32_t value, unsigned group, unsigned shift) {
   value <<= shift;
   uint32_t result = 0;
-  unsigned width = 32 % group;
-  if (!width) width = group;
-  for (unsigned base = 0; base < 32; base += width, width = group)
-    result |= ((value >> base) & ((1u << width) - 1)) << (32 - base - width);
+  for (unsigned dest = 0; dest + group <= 32; dest += group)
+    result |= ((value >> (32 - dest - group)) & ((1u << group) - 1)) << dest;
   return result;
 }
 void initialise_benchmark(void) { checks = failures = 0; random_state = 1; }
@@ -105,6 +105,10 @@ void warm_caches(int heat) { (void)heat; }
 int benchmark(void) {
   uint32_t edges[] = {0, 1, 0xffffffffu, 0x80000000u, 0x7fffffffu,
                       0x80017fffu, 0xc64a5933u, 0x12345678u};
+  check("extract over-wide", extract_full_at_1(0x80000000u, 0), 0xc0000000u);
+  check("extractr over-wide", extractr(0x80000000u, (31u << 5) | 1), 0xc0000000u);
+  check("extractr in-bounds", extractr(0x80u, (3u << 5) | 4), 0xfffffff8u);
+  check("bitrev radix 8 partial group", bitrev_2_0(3u, 0), 0);
   for (unsigned n = 0; n < 32; ++n) {
     int32_t hi = n ? (int32_t)((1u << (n - 1)) - 1) : 0;
     int32_t lo = -hi - 1;
