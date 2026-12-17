@@ -7,9 +7,9 @@ InstructionSet XCoreVBitmanip extends RV32I {
             behavior: {
                 if (rd != 0) {
                     unsigned<5> seal5_shift = (unsigned<5>)(31 - Luimm5);
-                    unsigned<32> seal5_mask = ((unsigned<32>)2 << Luimm5) - (unsigned<32>)1;
-                    unsigned<32> seal5_selected = (X[rs1] >> Iuimm5) & seal5_mask;
-                    unsigned<32> seal5_aligned = seal5_selected << seal5_shift;
+                    // Replicate bit 31 for signed fields extending past the source word.
+                    unsigned<32> shifted = (unsigned<32>)((signed<32>)X[rs1] >> Iuimm5);
+                    unsigned<32> seal5_aligned = shifted << seal5_shift;
                     X[rd] = (unsigned<32>)((signed<32>)seal5_aligned >> seal5_shift);
                 }
             }
@@ -196,7 +196,10 @@ InstructionSet XCoreVBitmanip extends RV32I {
             assembly: {"cv.extractr", "{name(rd)}, {name(rs1)}, {name(rs2)}" };
             behavior: {
                 if (rd != 0) {
-                    X[rd] = (unsigned<XLEN>)((signed<32>)(((X[rs1] >> X[rs2][31: 0][4:0]) & ((2 << X[rs2][31: 0][9:5]) - 1)) << (31 - X[rs2][31: 0][9:5])) >> (31 - X[rs2][31: 0][9:5]));
+                    unsigned<5> offset = X[rs2][4:0];
+                    unsigned<5> shift = (unsigned<5>)(31 - X[rs2][9:5]);
+                    unsigned<32> shifted = (unsigned<32>)((signed<32>)X[rs1] >> offset);
+                    X[rd] = (unsigned<32>)((signed<32>)(shifted << shift) >> shift);
                 }
             }
         }
